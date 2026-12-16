@@ -562,7 +562,14 @@ table.cmp tbody th {
   font-weight: 700;
 }
 
-table.cmp .num {
+/* 첫 열은 항목명·서비스명이 음절 단위로 끊기지 않게 */
+table.cmp tbody th,
+table.cmp thead th:first-child {
+  white-space: nowrap;
+}
+
+table.cmp .num,
+table.cmp td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -796,13 +803,19 @@ table.cmp tr.total td {
   }
 
   table.cmp {
-    min-width: 460px;
-    font-size: 0.88rem;
+    min-width: 680px;
+    font-size: 0.86rem;
+    line-height: 1.55;
   }
 
   table.cmp th,
   table.cmp td {
     padding: 10px 12px;
+  }
+
+  /* 5열 이상 표(요금 비교 등)는 더 넓게 잡아 한글 세로 찌그러짐 방지 */
+  table.cmp:has(thead th:nth-child(5)) {
+    min-width: 760px;
   }
 
   .post-foot {
