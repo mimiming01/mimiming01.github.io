@@ -1,0 +1,490 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>문서 요약·초안 작성·자료 정리에 바로 쓰는 생성형 AI 프롬프트 5요소와 환각 검증 체크리스트 — {{ site.title }}</title>
+  <meta name="description" content="OpenAI·Anthropic·Google Gemini 공식 프롬프트 가이드와 개인정보보호위원회·과기정통부 안내를 바탕으로, 문서 요약·초안 작성·자료 정리에 쓰는 프롬프트 5요소, 환각을 줄이는 인용·검증 체크리스트, 개인정보 입력 전 점검 사항을 정리했습니다.">
+  <meta name="theme-color" content="#f6f5f1">
+  <link rel="canonical" href="https://mimiming01.github.io/posts/generative-ai-prompt-structure-hallucination-checklist.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="문서 요약·초안 작성·자료 정리에 바로 쓰는 생성형 AI 프롬프트 5요소와 환각 검증 체크리스트">
+  <meta property="og:description" content="역할·목표, 자료, 규칙, 출력 형식, 예시. 공식 가이드가 공통으로 권하는 다섯 칸과 '모르면 모른다고 하게 하는 법', 원문 인용 검증, 개인정보 입력 전 점검까지 한 번에 정리했습니다.">
+  <meta property="og:url" content="https://mimiming01.github.io/posts/generative-ai-prompt-structure-hallucination-checklist.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "문서 요약·초안 작성·자료 정리에 바로 쓰는 생성형 AI 프롬프트 5요소와 환각 검증 체크리스트",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "inLanguage": "ko",
+    "author": { "@type": "Person", "name": "Data & Note" },
+    "mainEntityOfPage": "https://mimiming01.github.io/posts/generative-ai-prompt-structure-hallucination-checklist.html"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <a class="header-link" href="https://github.com/mimiming01">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="post">
+
+      <header class="post-hero">
+        <p class="post-eyebrow">AI Work Note · AI 실무 활용</p>
+        <h1 class="post-title">문서 요약·초안 작성·자료 정리에 바로 쓰는 생성형 AI 프롬프트 5요소와 환각 검증 체크리스트</h1>
+        <p class="post-deck">
+          생성형 AI는 “잘 써 줘”라고 부탁하는 상대가 아니라, 역할·자료·규칙·형식·예시를 정해 주면 안정적으로 움직이는 도구입니다.
+          OpenAI·Anthropic·Google Gemini의 공식 프롬프트 가이드와 개인정보보호위원회·과학기술정보통신부의 공식 안내를
+          2026년 12월 25일에 직접 확인해, 실무 문서에 바로 쓰는 프롬프트 구조와 결과를 검증하는 체크리스트로 정리했습니다.
+        </p>
+        <p class="post-meta">
+          <time datetime="2026-12-25">2026년 12월 25일</time>
+          <span aria-hidden="true">·</span>
+          <span>약 14분</span>
+          <span aria-hidden="true">·</span>
+          <span>AI 활용 가이드</span>
+        </p>
+      </header>
+
+      <div class="post-body">
+
+        <div class="summary" role="note" aria-labelledby="summary-title">
+          <h2 id="summary-title">3줄 요약</h2>
+          <ol>
+            <li>
+              <strong>프롬프트는 다섯 칸으로 설계합니다:</strong> 역할·목표, 자료(맥락), 규칙(제약), 출력 형식, 예시.
+              OpenAI·Anthropic·Google Gemini 공식 가이드는 모두 “명확하고 구체적으로, 맥락과 예시를 주고,
+              지시와 자료를 구분하라”는 같은 원칙을 강조합니다.
+            </li>
+            <li>
+              <strong>환각은 ‘모른다고 할 허용’과 ‘인용 검증’으로 줄입니다:</strong> 제공한 자료만 쓰게 하고,
+              자료에 없으면 “자료에 없음”이라고 답하게 한 뒤, 주장마다 원문 인용 근거를 붙이게 합니다.
+              Anthropic은 “근거 인용을 찾지 못한 주장은 철회하라”는 검증법을 공식 가이드에 두고 있습니다.
+              그래도 완전히 사라지지는 않으므로 숫자·날짜·출처는 사람이 직접 대조합니다.
+            </li>
+            <li>
+              <strong>입력 전 개인정보·보안부터 확인합니다:</strong> 개인정보보호위원회 안내서(2025.8.)는 서비스형 LLM 사용 시
+              라이선스·이용약관과 기업용 API 등으로 학습 이용 여부를 통제하도록 안내하고,
+              과학기술정보통신부 가이드(2026.9.)는 “개인정보가 포함된 자료는 AI 서비스에 입력하지 않도록 주의”와
+              “AI는 도구, 최종 책임은 사용자”를 7대 권고사항으로 제시합니다.
+            </li>
+          </ol>
+        </div>
+
+        <div class="callout">
+          <p>
+            <strong>이 글의 기준입니다.</strong>
+            프롬프트 원칙과 수치는 2026년 12월 25일에 OpenAI·Anthropic·Google 공식 문서와
+            개인정보보호위원회·과학기술정보통신부 공식 자료를 직접 열어 확인했습니다.
+            AI 서비스는 모델 버전과 화면이 자주 바뀌므로, 실제 동작은 쓰고 있는 서비스의 안내를 함께 확인하시기 바랍니다.
+            본문의 보고서·메일·공지 예시는 형식 설명을 위한 가상의 내용입니다.
+          </p>
+        </div>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">이 글의 순서</p>
+          <ol>
+            <li><a href="#five-elements">한눈에 보는 프롬프트 5요소 비교표</a></li>
+            <li><a href="#template">5요소를 채운 기본 템플릿</a></li>
+            <li><a href="#summary-prompt">긴 문서 요약 — ‘인용 먼저, 요약 나중에’</a></li>
+            <li><a href="#draft-prompt">초안 작성 — 역할·독자·금지사항을 숫자로 고정하기</a></li>
+            <li><a href="#organize-prompt">자료 정리 — 출력 형식을 예시로 보여 주기</a></li>
+            <li><a href="#hallucination">환각(오류) 검증 체크리스트</a></li>
+            <li><a href="#privacy">개인정보·보안 — 붙여넣기 전 30초 점검</a></li>
+            <li><a href="#sources">참고 출처</a></li>
+          </ol>
+        </nav>
+
+        <section id="five-elements">
+          <h2>1. 한눈에 보는 프롬프트 5요소 비교표</h2>
+          <p>
+            AI에게 “요약해 줘”만 보내면 답이 매번 다른 모양으로 나오고, 원하는 표를 받지 못할 때가 있습니다.
+            프롬프트 엔지니어링은 마법 문장을 찾는 일이 아니라, 사람에게 일을 맡길 때처럼 빠진 조건을 채워 주는 일입니다.
+            세 회사 공식 가이드가 공통으로 권하는 다섯 가지 칸을 정리했습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="cmp">
+              <caption>표 1. 프롬프트 5요소 — 공식 가이드 표현은 2026-12-25 확인 기준</caption>
+              <thead>
+                <tr>
+                  <th>요소</th>
+                  <th>하는 일</th>
+                  <th>공식 가이드가 강조한 점</th>
+                  <th>실무 문장 예시</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">① 역할·목표</th>
+                  <td>AI가 어떤 관점과 말투로 답할지, 무엇을 만들지 정합니다.</td>
+                  <td>Anthropic “Give Claude a role”, OpenAI 개발자 메시지의 Identity, Gemini “Clear and specific instructions”</td>
+                  <td>“당신은 계약서를 검토하는 법무 담당자입니다. 아래 계약서에서 위험 조항만 찾아 주세요.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">② 자료·맥락</th>
+                  <td>AI가 답의 근거로 쓸 원문과 배경을 줍니다.</td>
+                  <td>OpenAI “Include relevant context information”, Anthropic “Add context to improve performance”, Gemini “Add context”</td>
+                  <td>“아래 &lt;context&gt; 안의 보고서만 근거로 사용하세요.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">③ 규칙·제약</th>
+                  <td>지켜야 할 것과 하면 안 되는 것을 숫자와 문장으로 박아 둡니다.</td>
+                  <td>OpenAI “하지 말라보다 ‘대신 이렇게’를 적으라”, Gemini “Constraints”, Anthropic “형식과 제약을 구체적으로”</td>
+                  <td>“각 항목 2문장 이내. 숫자는 원문 그대로. 자료에 없으면 ‘자료에 없음’이라고 적기.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">④ 출력 형식</th>
+                  <td>표·목록·문단 등 결과의 생김새를 정합니다.</td>
+                  <td>OpenAI “원하는 출력 형식을 예시로 보여 주라”, Anthropic “Control the format of responses”, Gemini “Response format”</td>
+                  <td>“표 3열: 항목 | 핵심 내용 | 근거 인용. 그 아래 3줄 요약.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">⑤ 예시</th>
+                  <td>원하는 결과의 모범 사례를 보여 주어 형식과 결을 맞춥니다.</td>
+                  <td>OpenAI “Few-shot learning”, Anthropic “3~5개, 실제 사례에 가깝고 다양하게”, Gemini “few-shot 예시를 항상 포함하길 권장”</td>
+                  <td>“예시: ○○물류 | 12월 정산서 재발송 요청 | 2026-12-26 | 담당자 변경 여부”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            다섯 칸을 매번 순서대로 다 채울 필요는 없습니다. 다만 답이 마음에 들지 않을 때
+            <strong>독자·분량·금지 사항·형식</strong> 중 어느 칸이 비어 있었는지 표를 위에서 아래로 훑어보면,
+            고칠 곳이 금방 드러납니다.
+          </p>
+
+          <div class="callout">
+            <p>
+              <strong>지시와 자료, 어느 것을 먼저 둘까.</strong>
+              OpenAI 도움말 센터는 “지시를 프롬프트 앞부분에 두고, ###나 큰따옴표 세 개로 지시와 자료를 구분하라”고 안내합니다.
+              Anthropic은 긴 문서(2만 토큰 이상)에서 자료를 위에, 질문과 지시를 아래에 두면 테스트에서 응답 품질이
+              최대 30% 높아졌다고 밝힙니다. Gemini 3 문서는 “맥락을 먼저 다 주고, 구체적 지시·질문은 맨 끝에 두며,
+              ‘위 내용을 바탕으로’ 같은 연결 문구를 붙이라”고 권합니다.
+              그래서 실무에서는 <strong>역할·규칙·출력 형식은 앞에, 긴 자료는 태그로 감싸 가운데에, 꼭 물어볼 질문은 맨 끝에</strong>
+              두는 배치가 세 안내를 모두 만족합니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="template">
+          <h2>2. 5요소를 채운 기본 템플릿</h2>
+          <p>
+            아래 템플릿은 어느 챗봇 서비스에 붙여 넣어도 동작하는 기본형입니다.
+            꺾쇠괄호 태그는 특별한 기능이 아니라, AI가 “지시”와 “자료”를 헷갈리지 않게 나눠 주는 구분자입니다.
+            Anthropic과 Gemini 공식 문서 모두 &lt;context&gt;, &lt;task&gt; 같은 XML 형태 태그나
+            마크다운 제목으로 지시·자료·예시를 나누라고 권하고, OpenAI도 마크다운과 XML 태그가 프롬프트의 논리적 경계를
+            이해하는 데 도움이 된다고 설명합니다.
+          </p>
+          <div class="ex ex-after">
+            <p class="ex-label">Copy-ready template</p>
+            <p>
+              &lt;role&gt;<br>
+              당신은 사무 문서를 정리해 온 10년 차 실무자를 돕는 문서 정리 보조입니다.<br>
+              &lt;/role&gt;
+            </p>
+            <p>
+              &lt;rules&gt;<br>
+              1. 반드시 &lt;context&gt; 안의 내용만 근거로 사용합니다. (외부 지식 금지)<br>
+              2. 숫자·날짜·기관명은 원문 그대로 옮기고, 기준일과 단위를 함께 적습니다.<br>
+              3. 자료에 없는 내용은 추측하지 말고 “자료에 없음”이라고 적습니다.<br>
+              4. 모든 항목 끝에 근거가 된 원문 문장을 그대로 인용해 붙입니다.<br>
+              5. 판단이 어려우면 “확인 필요”라고 적습니다.<br>
+              &lt;/rules&gt;
+            </p>
+            <p>
+              &lt;output_format&gt;<br>
+              - 핵심 요약: 번호 1~3, 한 줄에 한 문장<br>
+              - 정리표: 항목 | 핵심 내용 | 근거 인용<br>
+              &lt;/output_format&gt;
+            </p>
+            <p>
+              &lt;examples&gt;<br>
+              (실제로 원하는 표 모양 그대로 1개 — 아래 5장 참고)<br>
+              &lt;/examples&gt;
+            </p>
+            <p>
+              &lt;context&gt;<br>
+              [여기에 긴 자료 붙여넣기]<br>
+              &lt;/context&gt;
+            </p>
+            <p>
+              위 &lt;context&gt;만 바탕으로, &lt;output_format&gt; 형식에 맞춰 정리해 주세요.
+            </p>
+          </div>
+          <ul>
+            <li><strong>태그 이름은 계속 같은 것을 씁니다.</strong> 한 번 &lt;context&gt;라고 썼다면 다른 이름(&lt;자료&gt;, &lt;text&gt;)으로 바꾸지 않는 편이 좋습니다.</li>
+            <li><strong>예시는 3~5개가 적당합니다.</strong> Anthropic은 실제 사례와 가깝고 다양한 예시를 &lt;example&gt; 태그로 감싸 넣으라고 권합니다. Gemini는 예시가 너무 많으면 모델이 예시에 지나치게 맞춰진다(과적합)고 주의를 줍니다.</li>
+            <li><strong>하지 말라는 말 대신 할 일을 적습니다.</strong> OpenAI는 “개인정보를 묻지 마라”보다 “개인정보 대신 도움말 페이지 주소를 안내하라”처럼 대체 행동을 적으라고 권합니다.</li>
+            <li><strong>모르면 모른다고 해도 된다고 한 줄 넣습니다.</strong> 이 한 문장만으로도 지어내는 답이 크게 줄어듭니다(6장 참고).</li>
+          </ul>
+        </section>
+
+        <section id="summary-prompt">
+          <h2>3. 긴 문서 요약 — ‘인용 먼저, 요약 나중에’</h2>
+          <p>
+            문서 요약에서 가장 흔한 실패는 없는 내용을 그럴듯하게 지어내거나, 원문의 ‘확정’과 ‘검토 중’을 섞어 버리는 것입니다.
+            Anthropic의 공식 문서 「Reduce hallucinations」는 긴 문서(2만 토큰 이상)를 다룰 때
+            <strong>답을 내기 전에 관련 부분을 원문 그대로 먼저 인용하게 하라</strong>고 권합니다.
+            인용을 먼저 뽑게 하면 모델이 자료의 어느 부분에 집중해야 하는지 분명해지고, 없는 내용을 보태기 어려워집니다.
+          </p>
+
+          <div class="ex ex-before">
+            <p class="ex-label">Before</p>
+            <p>“이 보고서 요약해 줘.”</p>
+            <p class="ex-note">→ 독자·분량·형식·근거가 없어서 실행할 때마다 다른 모양의 답이 나옵니다.</p>
+          </div>
+
+          <div class="ex ex-after">
+            <p class="ex-label">After</p>
+            <p>
+              당신은 경영진 보고를 돕는 문서 요약 담당자입니다.
+              아래 &lt;context&gt; 안의 계약 검토 보고서만 근거로 정리해 주세요.
+            </p>
+            <p>
+              1) 먼저 지금 질문과 관련 있는 문장을 &lt;quotes&gt; 안에 원문 그대로 추출하세요.
+              관련 문장이 없으면 “관련 인용 없음”이라고 적으세요.<br>
+              2) &lt;quotes&gt;에 인용한 문장만 근거로 아래 표를 채우세요.
+              표 열: 쟁점 | 내용 | 근거(인용 번호) | 원문에서 확인되지 않는 부분<br>
+              3) 표 아래에 3줄 요약을 쓰세요. 각 줄은 40자 이내, 금액은 원문 숫자와 단위를 그대로 씁니다.<br>
+              4) 원문에 없는 내용은 쓰지 말고, ‘확정’과 ‘검토 중’을 구분해 적으세요.
+            </p>
+            <p>
+              &lt;context&gt;<br>
+              [보고서 본문 (기준일·버전: 2026-12-20, v3)]<br>
+              &lt;/context&gt;
+            </p>
+            <p class="ex-note">→ 인용을 먼저 뽑게 하면 ‘자료에 없는 내용’이 표에 섞일 여지가 줄어듭니다. Anthropic은 주장마다 근거 인용을 찾아 붙이고, 찾지 못하면 그 주장을 지우라고 안내합니다.</p>
+          </div>
+
+          <ul>
+            <li><strong>기준일과 버전을 함께 적습니다.</strong> 같은 제목의 보고서라도 개정판이 섞이면 요약의 의미가 달라집니다.</li>
+            <li><strong>원문 구조를 따라가게 합니다.</strong> 목차·소제목이 있는 자료는 그 순서대로 정리하게 하면 빠지는 항목이 줄어듭니다.</li>
+            <li><strong>표와 산문 중 무엇을 원하는지 분명히 합니다.</strong> Gemini 가이드는 결과 형식을 표·목록·문단 등으로 지정하라고 안내합니다.</li>
+            <li><strong>2만 토큰이 넘는 자료는 나눠서 처리합니다.</strong> Gemini는 복잡한 작업을 단계별 프롬프트로 나눠 잇는 ‘프롬프트 체인’과, 부분별로 처리한 뒤 합치는 방식을 권합니다.</li>
+          </ul>
+        </section>
+
+        <section id="draft-prompt">
+          <h2>4. 초안 작성 — 역할·독자·금지사항을 숫자로 고정하기</h2>
+          <p>
+            초안 작성에서 AI가 잘하는 일은 문장을 매끄럽게 다듬는 것이고, 사람이 꼭 해야 하는 일은
+            <strong>무엇을 사실로 적을지 정하는 것</strong>입니다. Anthropic은 “왜 그렇게 해야 하는지 이유를 함께 설명하면
+            모델이 목표를 더 잘 이해한다”고 안내하고, OpenAI는 맥락·결과·길이·형식·문체를 구체적으로 적으라고 권합니다.
+          </p>
+
+          <div class="ex ex-before">
+            <p class="ex-label">Before</p>
+            <p>“사내 공지 초안 써줘. 너무 딱딱하지 않게.”</p>
+            <p class="ex-note">→ 누구에게·왜·무엇을·몇 자로 쓸지가 없어서, 사실을 보태거나 빠뜨리기 쉽습니다.</p>
+          </div>
+
+          <div class="ex ex-after">
+            <p class="ex-label">After</p>
+            <p>
+              당신은 인사팀 소식을 쓰는 사내 커뮤니케이션 담당자입니다.<br>
+              [독자] 부산·서울 지사 전체 직원 (현장 근무자 포함)<br>
+              [목적] 12월 30일 시스템 점검으로 업무 시스템이 중단된다는 사실과, 그 시간에 해야 할 일을 알리기 위해<br>
+              [분량] 제목 1줄 + 본문 200~250자 + 문의처 1줄<br>
+              [필수 사실] 점검 일시: 2026년 12월 30일(수) 14:00~18:00 / 대상: 그룹웨어·근태 시스템 / 문의: IT 헬프데스크
+            </p>
+            <p>
+              [규칙]<br>
+              1. 알림을 꼭 봐야 하는 내용이므로 첫 문장에 일시와 대상을 씁니다.<br>
+              2. 전문 용어 대신 풀어 쓴 표현을 씁니다.<br>
+              3. 인사평가와 관련된 표현은 넣지 않습니다.<br>
+              4. 제가 주지 않은 날짜·담당자 이름·수치를 지어내지 않습니다.<br>
+              5. 하지 말라는 문장 대신 “점검 시간에는 저장되지 않은 작업을 미리 저장해 주세요”처럼 해야 할 일을 씁니다.
+            </p>
+            <p>
+              [형식] 제목 / 본문 / 문의 한 줄. 라벨은 붙이지 말고 그대로 복사해 쓸 수 있게.
+            </p>
+            <p class="ex-note">→ ‘하지 말라’만 적는 대신 ‘대신 이렇게’를 적고, 모르는 사실은 지어내지 말라고 못박았습니다.</p>
+          </div>
+
+          <div class="callout">
+            <p>
+              <strong>초안에서 AI가 지어내기 쉬운 것:</strong> 담당자 이름, 일정, 수치, 인용문, 법령·규정 조항, 표 안의 빈칸입니다.
+              초안에 들어간 사실은 원자료와 대조하고, 조직의 규정상 외부 AI를 써도 되는 범위인지,
+              AI 활용 사실을 밝혀야 하는지도 확인해야 합니다.
+              과기정통부 가이드는 7대 권고사항에 <strong>정책·규정 준수</strong>와 <strong>투명성 확보</strong>(모델·버전, 활용 목적·범위 공개)를 넣고 있습니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="organize-prompt">
+          <h2>5. 자료 정리 — 출력 형식을 예시로 보여 주기</h2>
+          <p>
+            거래처 문의 메일 여러 건을 한 표로 정리하는 일처럼 반복 작업에서는 예시(few-shot)가 가장 효과가 큽니다.
+            OpenAI는 “모델은 특정 형식 요구를 말로 설명할 때보다 <strong>보여 줄 때</strong> 더 잘 따른다”고 안내하고,
+            Anthropic은 “예시는 출력 형식·말투·구조를 이끄는 가장 믿을 만한 방법”이라고 설명합니다.
+            Gemini는 “few-shot 예시를 항상 포함하길 권장하며, 예시끼리 형식을 똑같이 맞추라”고 말합니다.
+          </p>
+
+          <div class="ex ex-before">
+            <p class="ex-label">Before</p>
+            <p>“이 메일들 표로 정리해 줘.”</p>
+            <p class="ex-note">→ 열 이름도, 날짜 표기법도, 빈칸을 채우는 기준도 매번 달라집니다.</p>
+          </div>
+
+          <div class="ex ex-after">
+            <p class="ex-label">After</p>
+            <p>
+              아래 &lt;context&gt;의 메일 5건에서 요청 사항을 뽑아 표로 정리해 주세요.<br>
+              표 열: 보낸 곳 | 요청 내용 | 희망 마감일 | 확인 필요 사항
+            </p>
+            <p>
+              [규칙]<br>
+              1. 메일 본문에 적힌 내용만 사용합니다.<br>
+              2. 날짜는 2026-12-30 형식으로 통일합니다. 본문에 날짜가 없으면 “미정”이라고 적습니다.<br>
+              3. 확정인지 문의인지 구분되지 않으면 ‘확인 필요 사항’에 “확정·문의 구분 불가”라고 적습니다.<br>
+              4. 메일 한 건에 요청이 두 개면 행을 두 개로 나눕니다.
+            </p>
+            <p>
+              [예시]<br>
+              ○○물류 | 12월 정산서 재발송 요청 | 2026-12-26 | 담당자 변경 여부
+            </p>
+            <p>
+              &lt;context&gt;<br>
+              [메일 5건]<br>
+              &lt;/context&gt;
+            </p>
+            <p class="ex-note">→ 예시 한 줄이 사실상 나머지 규칙을 보여 줍니다. 예시와 출력이 다르게 나오면 예시를 더 또렷하게 고치는 것이 빠릅니다.</p>
+          </div>
+
+          <ul>
+            <li><strong>분류 기준을 먼저 글로 적습니다.</strong> ‘확정 / 문의 / 불만’처럼 기준을 정해 주면 AI가 임의로 만든 분류를 줄일 수 있습니다.</li>
+            <li><strong>복잡한 작업은 단계를 나눕니다.</strong> ① 메일별 요청 뽑기 → ② 표로 합치기 → ③ 중복·누락 점검. Gemini는 이런 ‘프롬프트 체인’과 병렬 처리 후 합치기를 권합니다.</li>
+            <li><strong>반복 작업은 프롬프트를 저장해 둡니다.</strong> OpenAI는 잘 동작하는 프롬프트를 코드·문서로 관리하고 대표 입력으로 결과를 비교하라고 권합니다. 개인 업무에서는 잘 나온 프롬프트를 메모에 저장해 두고, 결과가 흐려지면 예시나 규칙 하나만 고치는 방식으로 충분합니다.</li>
+            <li><strong>결과가 매번 달라지면 두 번 돌려 비교합니다.</strong> Anthropic은 같은 프롬프트의 결과가 엇갈리면 환각일 가능성이 있다고 보는 ‘Best-of-N 검증’을 소개합니다.</li>
+          </ul>
+        </section>
+
+        <section id="hallucination">
+          <h2>6. 환각(오류) 검증 체크리스트</h2>
+          <p>
+            Anthropic의 「Reduce hallucinations」 문서는 “가장 발전한 모델도 가끔 사실과 다르거나 맥락과 맞지 않는 문장을 만든다”고 밝히며,
+            기본 전략으로 다음 네 가지를 제시합니다. ① <strong>“모르겠다”고 말할 수 있게 허용</strong>하기,
+            ② 긴 문서는 <strong>원문 그대로 먼저 인용</strong>하기, ③ 주장마다 <strong>인용·출처를 달게 하고</strong>
+            근거를 못 찾으면 주장을 철회하기, ④ <strong>제공한 문서만 쓰고 일반 지식은 쓰지 않게 제한</strong>하기입니다.
+            고급 기법으로는 같은 프롬프트를 여러 번 돌려 결과가 엇갈리는 항목을 찾는 Best-of-N 검증과,
+            이전 답을 다시 검증하게 하는 반복 개선(iterative refinement)이 있습니다.
+            다만 문서는 “이 기법들이 환각을 크게 줄이지만 완전히 없애지는 못하므로, 특히 중요한 정보는 항상 검증하라”고 못박습니다.
+          </p>
+
+          <ul class="checklist">
+            <li><span class="box" aria-hidden="true"></span><span><strong>숫자·날짜·금액·법령명</strong>을 원문 또는 공식 사이트에서 직접 대조했다.</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>모든 주장에 <strong>근거 인용</strong>이 붙어 있고, 근거 없는 주장은 지웠다.</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>인용문이 원문에 실제로 있는 문장인지 원문 검색(Ctrl+F)으로 확인했다.</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>출처 링크를 직접 눌러 페이지가 열리고 <strong>제목·발행일·기관명</strong>이 맞는지 확인했다. (없는 논문, 없는 판례, 끊긴 링크가 아닌지)</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>자료의 <strong>기준일</strong>과 내가 확인한 날짜를 구분해 적었다.</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>원문의 ‘확정’과 ‘검토 중·예정’을 같은 강도로 옮겼다. (AI가 단정으로 바꾸지 않았는지)</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>같은 프롬프트로 두 번 돌렸을 때 표현이 달라진 항목은 다시 확인했다.</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>계산·집계 결과는 직접 다시 계산해 봤다. (Gemini는 계산·집계에 코드 실행 도구를 쓰라고 안내한다.)</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>계약·세무·의료·법률처럼 잘못되면 손해가 큰 판단은 공식 창구나 전문가에게 확인했다.</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>AI가 만든 문장을 그대로 보내지 않고, <strong>내가 책임질 수 있는 문장</strong>인지 끝까지 읽었다.</span></li>
+          </ul>
+
+          <p>
+            확인 순서는 <strong>주장 → 근거 인용 → 원문 → 공식 페이지</strong>입니다.
+            특히 “관련 링크를 알려 줘”라고 요청했을 때 AI가 그럴듯하지만 존재하지 않는 주소를 만들어 내는 경우가 있으므로,
+            링크는 반드시 직접 열어 확인하시기 바랍니다.
+            AI가 인용했다고 해서 원문과 글자까지 같다고 가정하지 말고, 숫자와 고유명사는 한 번 더 눈으로 대조하는 편이 안전합니다.
+          </p>
+        </section>
+
+        <section id="privacy">
+          <h2>7. 개인정보·보안 — 붙여넣기 전 30초 점검</h2>
+          <p>
+            입력 전에 가장 먼저 볼 것은 “이 자료가 AI 서비스로 나가도 되는가”입니다.
+            개인정보보호위원회는 2025년 8월 「생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서」에서
+            생성형 AI 생애주기(목적 설정 → 전략 수립 → AI 학습 및 개발 → 시스템 적용 및 관리)별로
+            개인정보 처리 기준과 안전조치를 제시했습니다. 이 안내서는 서비스형 LLM(ChatGPT API 연계 등)을 활용할 때
+            라이선스 계약·이용약관 등으로 데이터 처리 목적과 범위를 통제하도록 안내하며,
+            실제 사례로 의료기관이 의료기록 작성 업무를 자동화할 때
+            <strong>개인정보 저장 및 재이용(AI 학습 포함)을 기본값으로 배제하는 기업용 라이선스(Enterprise API)</strong>를
+            사용한 경우를 들고 있습니다.
+          </p>
+          <p>
+            과학기술정보통신부는 2026년 9월 20일 게시한 「국가연구개발 AI 연구윤리 가이드」에서
+            연구자를 대상으로 7대 권고사항(사실관계 검증, 주체적 판단, 투명성 확보, 결과 신뢰성 관리,
+            정책·규정 준수, 보안 확보, 개인정보 보호)을 제시했습니다.
+            기본 원칙은 “AI의 역할은 도구로 제한되며, 최종 결과물에 대한 책임과 권리는 AI를 활용한 사용자에게 귀속된다”는 것이고,
+            개인정보 보호 항목에서는 <strong>개인정보가 포함된 자료는 AI 서비스에 입력하지 않도록 주의</strong>하라고 밝힙니다.
+            연구 현장을 위한 가이드이지만, 사내 문서에 AI를 쓰는 모든 실무에 그대로 적용해 볼 수 있는 기준입니다.
+          </p>
+
+          <ul class="checklist">
+            <li><span class="box" aria-hidden="true"></span><span>이름·전화번호·이메일·계정 ID·주민등록번호가 포함되어 있지 않은가</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>고객·거래처·동료의 개인정보가 들어 있지 않은가 (일부를 가려도 누구인지 알 수 있으면 위험)</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>회사 내부 규정에서 외부 AI 사용이 허용되는지 확인했는가 (허용·금지 도구 목록 포함)</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>쓰고 있는 계정의 ‘학습에 이용’ 설정과 이용약관을 확인했는가</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>계약서·급여명세서·인사기록 등 민감 자료는 기업용(업무용) 요금제·API 등 통제 수단을 쓰는가</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>결과물에 원문의 개인정보가 그대로 섞여 나오지 않았는지 확인했는가</span></li>
+          </ul>
+
+          <div class="callout">
+            <p>
+              <strong>확인 방법:</strong> 각 서비스의 설정 화면에서 대화 내용이 모델 학습에 쓰이는지 여부를 확인하고,
+              회사 업무라면 개인 계정 대신 회사가 승인한 계정·요금제를 사용하십시오.
+              무료 요금제와 유료 요금제, 개인용과 기업용의 데이터 처리 조건이 다를 수 있으므로
+              요금제를 바꿀 때도 같은 항목을 다시 확인하는 것이 안전합니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="sources">
+          <h2>8. 참고 출처</h2>
+          <ul>
+            <li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI — Prompt engineering (OpenAI API Docs)</a> (2026-12-25 확인)</li>
+            <li><a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">OpenAI Help Center — Best practices for prompt engineering with the OpenAI API</a> (2026-12-25 확인)</li>
+            <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic — Prompting best practices (Claude Platform Docs)</a> (2026-12-25 확인)</li>
+            <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Anthropic — Reduce hallucinations (Claude Platform Docs)</a> (2026-12-25 확인)</li>
+            <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Google — Prompt design strategies (Gemini API Docs)</a> (2026-12-25 확인)</li>
+            <li><a href="https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&amp;mCode=D010030000.Updated&amp;nttId=11439">개인정보보호위원회 — 「생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서」(2025.8.)</a> (2026-12-25 확인)</li>
+            <li><a href="https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS211&amp;mCode=C040020000&amp;nttId=11414">개인정보보호위원회 보도자료 — 「생성형 인공지능(AI) 개발·활용 위한 개인정보 처리 기준 제시한다」</a> (2025.8.7., 2026-12-25 확인)</li>
+            <li><a href="https://www.msit.go.kr/bbs/view.do?bbsSeqNo=122&amp;mId=246&amp;mPid=243&amp;nttSeqNo=63&amp;sCode=user">과학기술정보통신부 — 「국가연구개발 AI 연구윤리 가이드」</a> (2026.9.20. 게시, 2026-12-25 확인)</li>
+            <li><a href="https://www.msit.go.kr/bbs/view.do?bbsSeqNo=94&amp;nttSeqNo=3187796&amp;sCode=user">과학기술정보통신부 보도자료 — 「국가연구개발 인공지능 연구윤리 기준(가이드)」 마련</a> (2026.9.18., 2026-12-25 확인)</li>
+          </ul>
+
+          <p class="foot-note">
+            이 글은 2026년 12월 25일 확인한 OpenAI·Anthropic·Google 공식 문서와 개인정보보호위원회·과학기술정보통신부 공식 자료를 정리한 일반 정보입니다.
+            AI 서비스의 기능·요금제·데이터 처리 조건은 변경될 수 있으므로, 실제 업무에 적용하기 전에 이용 중인 서비스의 최신 약관과 안내를
+            함께 확인하시기 바랍니다.
+          </p>
+        </section>
+
+      </div>
+
+      <footer class="post-foot">
+        <a class="back-link" href="/">← 글 목록으로</a>
+        <a href="https://github.com/mimiming01/mimiming01.github.io">이 글의 원본 보기</a>
+      </footer>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 {{ site.title }}</p>
+      <p class="footer-meta">Built with GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
