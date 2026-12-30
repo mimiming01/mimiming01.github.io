@@ -1,0 +1,456 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Plus vs Claude Pro 엑셀·문서·보고서 작업 차이 비교 (2026년 12월 기준) — {{ site.title }}</title>
+  <meta name="description" content="2026년 12월 30일 OpenAI·Anthropic 공식 도움말 기준으로 ChatGPT Plus와 Claude Pro의 엑셀·CSV 분석, 워드·PDF·한글(HWP) 문서 초안, 보고서 작성, 파일 컨텍스트 한도, Artifacts·Canvas 편집, Excel·Word·PowerPoint 연동 차이를 비교했습니다.">
+  <meta name="theme-color" content="#f6f5f1">
+  <link rel="canonical" href="https://mimiming01.github.io/posts/chatgpt-plus-vs-claude-pro-excel-docs-2026.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT Plus vs Claude Pro 엑셀·문서·보고서 작업 차이 비교 (2026년 12월 기준)">
+  <meta property="og:description" content="같은 US$20이라도 엑셀·CSV 분석, 파일 생성, 긴 보고서·PDF 읽기, 오피스 애드인, 한글(HWP) 처리에서 갈립니다. 공식 도움말 기준으로 정리했습니다.">
+  <meta property="og:url" content="https://mimiming01.github.io/posts/chatgpt-plus-vs-claude-pro-excel-docs-2026.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-30">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "ChatGPT Plus vs Claude Pro 엑셀·문서·보고서 작업 차이 비교 (2026년 12월 기준)",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "inLanguage": "ko",
+    "author": { "@type": "Person", "name": "Data & Note" },
+    "mainEntityOfPage": "https://mimiming01.github.io/posts/chatgpt-plus-vs-claude-pro-excel-docs-2026.html"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <a class="header-link" href="https://github.com/mimiming01">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="post">
+
+      <header class="post-hero">
+        <p class="post-eyebrow">AI Work Note · AI 실무 활용</p>
+        <h1 class="post-title">ChatGPT Plus vs Claude Pro 엑셀·문서·보고서 작업 차이 비교 (2026년 12월 기준)</h1>
+        <p class="post-deck">
+          두 요금제는 모두 월 US$20입니다. 그런데 엑셀·CSV를 분석하고, 워드·PDF·한글 문서를 고치고,
+          보고서 초안을 만드는 실제 작업 흐름에서는 제공하는 도구와 한도가 꽤 다릅니다.
+          2026년 12월 30일 OpenAI·Anthropic 공식 도움말과 가격 페이지를 직접 열어 비교했습니다.
+        </p>
+        <p class="post-meta">
+          <time datetime="2026-12-30">2026년 12월 30일</time>
+          <span aria-hidden="true">·</span>
+          <span>약 11분</span>
+          <span aria-hidden="true">·</span>
+          <span>엑셀·문서 실무 비교</span>
+        </p>
+      </header>
+
+      <div class="post-body">
+
+        <div class="summary" role="note" aria-labelledby="summary-title">
+          <h2 id="summary-title">3줄 요약</h2>
+          <ol>
+            <li>
+              <strong>엑셀·CSV를 굴리고 파일로 돌려받는다면 Claude Pro:</strong>
+              코드 실행으로 <strong>xlsx·pptx·docx·pdf</strong>를 만들어 주고,
+              Microsoft 365 애드인(Excel·Word·PowerPoint·Outlook)이 <strong>Pro부터</strong> 열려
+              열려 있는 파일을 셀 단위 인용·수식 유지로 직접 고칩니다.
+            </li>
+            <li>
+              <strong>긴 보고서·PDF를 통째로 읽힌다면 Claude Pro, 표·차트 분석과 템플릿 문서·구글 워크스페이스 문서는 ChatGPT Plus:</strong>
+              ChatGPT Plus는 컨텍스트 54K(Instant)·256K(Reasoning)에 입력 약 40쪽·320쪽,
+              Claude Pro는 모델별 <strong>최대 1M 토큰</strong>에 PDF <strong>1,000쪽</strong>까지 받습니다.
+              반대로 ChatGPT Plus는 데이터 분석·인터랙티브 표·문서 템플릿·Google Docs/Sheets/Slides 생성·편집이 강점입니다.
+            </li>
+            <li>
+              <strong>한국 사무실의 변수는 한글(HWP):</strong> OpenAI는 2026년 4월 17일 HWP·HWPX 지원을 발표했지만
+              도움말 형식 표에는 아직 이름이 없고, Claude는 공식 지원 형식 목록에 HWP·HWPX가 없어
+              <strong>PDF·DOCX 변환</strong>이 필요합니다. 최종 한글 서식은 어느 쪽이든 한글에서 마무리해야 합니다.
+            </li>
+          </ol>
+        </div>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">목차</h2>
+          <ol>
+            <li><a href="#compare">한눈에 보는 비교표</a></li>
+            <li><a href="#spreadsheet">엑셀·CSV 분석: 업로드 한도와 실행 환경</a></li>
+            <li><a href="#office">오피스 파일 편집: ChatGPT 확장 vs Claude 애드인</a></li>
+            <li><a href="#docs">보고서·문서 작성: 컨텍스트·PDF·Artifacts와 Canvas</a></li>
+            <li><a href="#hwp">한국어 문서·한글(HWP) 작업 워크플로</a></li>
+            <li><a href="#choice">상황별 선택 기준</a></li>
+            <li><a href="#checklist">작업 전 점검 체크리스트</a></li>
+            <li><a href="#sources">출처와 확인일</a></li>
+          </ol>
+        </nav>
+
+        <section id="compare">
+          <h2>1. 한눈에 보는 비교표</h2>
+          <p>
+            아래 표는 2026년 12월 30일 기준 OpenAI 요금·도움말 페이지와 Anthropic 요금·도움말 페이지에서
+            직접 확인한 내용을 엑셀·문서·보고서 작업과 관련된 항목만 골라 정리한 것입니다.
+            공식 페이지에 숫자가 없는 항목은 추측하지 않고 <strong>미확인</strong>으로 두었습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="cmp">
+              <caption>기준일 2026-12-30 / 출처: chatgpt.com/pricing, claude.com/pricing, OpenAI·Anthropic 도움말 / 금액은 각 사 표시가(세금 별도)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">ChatGPT Plus</th>
+                  <th scope="col">Claude Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">월 요금</th>
+                  <td><strong>US$20</strong> (월 결제만, 개인 요금제 연간 없음)</td>
+                  <td><strong>US$20</strong> / 연 US$200 선불 시 월 US$17</td>
+                </tr>
+                <tr>
+                  <th scope="row">국내 결제</th>
+                  <td>웹·앱스토어 29,000원 (부가세 포함)</td>
+                  <td>웹 US$20+부가세(결제 화면 $22) · 앱스토어 월 33,000원 · 연 349,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">대표 모델</th>
+                  <td>GPT-6.3 Astra, GPT-6.2 Astra·Sol, GPT-6.1 Sol·Terra 등(Plus부터), GPT-5.6 계열 포함</td>
+                  <td>Opus 5.6·5.5·5, Sonnet 5.6·5.5·5, Haiku 5.5. Fable 5.2는 Pro에서 사용 크레딧 결제</td>
+                </tr>
+                <tr>
+                  <th scope="row">컨텍스트 창</th>
+                  <td>Instant 54K(입력 약 40쪽) · Reasoning 256K(입력 약 320쪽)</td>
+                  <td>모델별 <strong>최대 1M</strong>(주력 모델 500K~1M), 길어지면 자동 요약</td>
+                </tr>
+                <tr>
+                  <th scope="row">파일 업로드 한도</th>
+                  <td>문서·발표 512MB/파일 · 텍스트 200만 토큰/파일 · CSV·스프레드시트 약 50MB · 이미지 20MB · 3시간당 최대 80개 · 저장 25GB</td>
+                  <td>채팅 500MB/파일 · 한 채팅 20개 · PDF 1,000쪽 · 프로젝트(클래식) 30MB/파일, 2,000개·10GB, RAG 최대 10배</td>
+                </tr>
+                <tr>
+                  <th scope="row">스프레드시트 분석</th>
+                  <td>데이터 분석(Python, Jupyter) · pandas 인터랙티브 표 · 차트. Python 환경은 <strong>외부 웹·API 호출 불가</strong></td>
+                  <td>코드 실행(Python)으로 CSV·TSV·XLSX 분석 · PNG 차트 · <strong>승인된 패키지 설치 네트워크 허용</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">파일 생성</th>
+                  <td>워드·엑셀·파워포인트·PDF 문서, 참조 파일·<strong>템플릿</strong> 재사용, Google Docs/Sheets/Slides 생성·편집</td>
+                  <td><strong>xlsx·pptx·docx·pdf</strong> 생성·다운로드, Google Drive 저장, 생성 파일 30MB/파일</td>
+                </tr>
+                <tr>
+                  <th scope="row">문서 편집 공간</th>
+                  <td>작성 블록·코드 블록(인라인 편집·Open editor) · Canvas는 요금표에 남아 있으나 2026년 5월 OpenAI는 새 Instant·Thinking 모델에서 Canvas를 빼고 작성·코드 블록으로 대체한다고 안내</td>
+                  <td><strong>Artifacts</strong>(대화 옆 창, Docs·Slides·Design·Sheets 등 템플릿). Data 템플릿·앱 연결·데이터 저장은 Pro부터</td>
+                </tr>
+                <tr>
+                  <th scope="row">오피스 애드인</th>
+                  <td>ChatGPT for Excel·Google Sheets·Word·PowerPoint (Excel·Sheets·PowerPoint는 Plus 확장 혜택, Word는 전 플랜)</td>
+                  <td>Claude for Excel·PowerPoint·Word·Outlook(<strong>Pro부터</strong>, 2026-05-07 정식 출시, 앱 간 컨텍스트 공유) · Claude for Google Workspace(beta, Pro부터)</td>
+                </tr>
+                <tr>
+                  <th scope="row">한글(HWP)</th>
+                  <td>2026-04-17 HWP·HWPX 지원 발표(연합뉴스). OpenAI 도움말 지원 형식 표에는 HWP·HWPX 미기재</td>
+                  <td>공식 지원 형식 목록에 HWP·HWPX 없음 → PDF·DOCX 변환 후 업로드</td>
+                </tr>
+                <tr>
+                  <th scope="row">리서치</th>
+                  <td>Deep Research (Plus 포함, Pro 최대)</td>
+                  <td>Research (Pro부터, 웹+커넥터, Opus 5.5·4.8 사용)</td>
+                </tr>
+                <tr>
+                  <th scope="row">사용 한도</th>
+                  <td>5시간·주간 한도(ChatGPT·Codex 공유) · 설정 &gt; 사용량에서 확인</td>
+                  <td>5시간·주간 한도(모든 모델) · 소진 후 <strong>사용 크레딧</strong>(종량제) 선택 가능</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <p>
+              <strong>표를 읽을 때의 주의.</strong>
+              두 요금제 모두 “5시간·주간” 한도 구조이지만, OpenAI는 한도를 숫자(메시지 수)로 공개하지 않고
+              “더 많이” 같은 표현과 설정 화면의 사용량 막대로 안내합니다. Anthropic도 모델·대화 길이·첨부 파일 크기에 따라
+              달라진다고만 적습니다. 그래서 “하루에 몇 번까지”를 숫자로 비교하는 것은 두 서비스 사이에서 정확히 되지 않습니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="spreadsheet">
+          <h2>2. 엑셀·CSV 분석: 업로드 한도와 실행 환경</h2>
+          <p>
+            표 한 장과 CSV 몇 개를 올려 요약·집계·차트를 시키는 작업이 실무에서 가장 흔합니다.
+            두 서비스 모두 파일을 올리면 코드를 돌려 분석하지만, <strong>얼마나 큰 파일을 받는지</strong>와
+            <strong>코드가 무엇을 할 수 있는지</strong>가 다릅니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="cmp">
+              <caption>확인일 2026-12-30 / OpenAI 「Uploading files…」·「Data analysis with ChatGPT」, Anthropic 「Upload files to Claude」·「Create and edit files with Claude」 기준</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">ChatGPT Plus</th>
+                  <th scope="col">Claude Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">CSV·XLSX 업로드</th>
+                  <td>CSV·스프레드시트 <strong>약 50MB</strong>/파일(행 크기에 따라 변동)</td>
+                  <td>채팅 <strong>500MB</strong>/파일, 한 채팅 20개. XLSX는 코드 실행·파일 생성 기능을 켜야 업로드 가능</td>
+                </tr>
+                <tr>
+                  <th scope="row">PDF 업로드</th>
+                  <td>문서 512MB·200만 토큰/파일, 스캔 이미지 표는 값 추출이 부정확할 수 있음</td>
+                  <td>PDF <strong>1,000쪽</strong>까지. 100쪽 이하는 글자+그림·차트 분석, 101~1,000쪽은 글자만</td>
+                </tr>
+                <tr>
+                  <th scope="row">프로젝트 파일</th>
+                  <td>프로젝트당 <strong>25개</strong>(Go·Plus), 텍스트·문서 200만 토큰 상한은 스프레드시트에 미적용</td>
+                  <td>클래식 프로젝트 30MB/파일, 최대 2,000개·10GB, 넘으면 <strong>RAG 모드</strong>로 최대 10배</td>
+                </tr>
+                <tr>
+                  <th scope="row">분석 실행 환경</th>
+                  <td>Python(Jupyter 노트북, pandas 표 표시). <strong>외부 웹 요청·API 호출 불가</strong></td>
+                  <td>Python 코드 실행. <strong>승인된 패키지 소스 설치용 네트워크 허용</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">결과물 형태</th>
+                  <td>표·차트·인터랙티브 표(Plus 기능), 문서·스프레드시트 파일 생성</td>
+                  <td>xlsx·pptx·docx·pdf 파일, PNG 차트, Python 스크립트</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>ChatGPT Plus — 표를 보며 대화하고 차트까지 한 자리에서</h3>
+          <p>
+            ChatGPT의 데이터 분석은 파일을 올리면 <strong>상태가 유지되는 Jupyter 노트북 환경</strong>에서
+            Python 코드를 쓰고 실행합니다. pandas 데이터프레임을 인터랙티브 표로 보여 주고, 차트를 그립니다.
+            Plus는 “인터랙티브 표와 차트”가 열리는 구간이기도 합니다(Free·Go는 없음).
+            다만 <strong>Python 환경이 외부 웹 요청이나 API 호출을 할 수 없어서</strong>, 외부 데이터가 필요하면
+            파일로 올리거나 연결 소스를 붙여야 합니다. 또 행이 많거나 수식이 복잡하면 50MB 안이라도
+            파일 전체가 한 번에 처리되지 않을 수 있어, 특정 시트·열·행을 지정해 묻는 편이 안전합니다.
+          </p>
+
+          <h3>Claude Pro — 분석 결과를 엑셀·PPT 파일로 바로 받는다</h3>
+          <p>
+            Claude는 코드 실행과 파일 생성 기능이 모든 플랜(무료 포함)에 켜져 있고,
+            <strong>xlsx·pptx·docx·pdf</strong> 파일을 만들어 내려받거나 Google Drive에 저장할 수 있습니다.
+            CSV·TSV·XLSX를 Python으로 분석하고 PNG 차트를 만드는 것도 이 기능으로 합니다.
+            Pro 이상은 네트워크가 허용되어 <strong>승인된 소스에서 패키지를 설치</strong>할 수 있어,
+            ChatGPT의 데이터 분석 환경보다 제약이 적습니다.
+            “분석 결과를 표로 보여 줘”보다 “분석해서 엑셀 파일로 만들어 줘”가 자연스러운 쪽이 Claude입니다.
+          </p>
+
+          <div class="callout">
+            <p>
+              <strong>한도 숫자가 커도 먼저 걸리는 것은 ‘수식 복잡도’와 ‘행 수’입니다.</strong>
+              OpenAI 도움말도 스프레드시트는 업로드 용량 안이어도 수식의 수와 복잡도에 따라 처리가 달라질 수 있다고
+              안내합니다. 두 서비스 모두 첫 행에 열 이름, 한 행에 한 레코드, 시트 하나에 표 하나가 기본입니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="office">
+          <h2>3. 오피스 파일 편집: ChatGPT 확장 vs Claude 애드인</h2>
+          <p>
+            “파일을 올려서 결과를 받는” 단계를 넘어, <strong>이미 열려 있는 엑셀·워드·파워포인트 파일을 직접 고치는</strong>
+            기능은 두 서비스 모두 사이드바 애드인으로 제공합니다. 여기서 요금제 차이가 갈립니다.
+          </p>
+
+          <h3>ChatGPT for Excel·Word·PowerPoint·Google Sheets</h3>
+          <ul>
+            <li><strong>ChatGPT for Excel &amp; Google Sheets:</strong> 시트 옆 사이드바에서 표를 만들고, 질문하고, 수정합니다. All 플랜(Free·Go·Plus·Pro 포함)에 제공되며 <strong>웹 검색으로 정보를 끌어와</strong> 워크북에 넣을 수 있습니다. 주의할 점은 스프레드시트 대화에서 ChatGPT 메모리에 접근하지 못하고, VBA·매크로는 완전히 지원되지 않을 수 있으며, Classic Excel과 Google Sheets에서는 대화·데이터가 ChatGPT 기록과 동기화되지 않습니다.</li>
+            <li><strong>ChatGPT for Word:</strong> 모든 플랜(Free 포함)에서 열려 있고, 선택한 텍스트를 고치거나 메모를 초안으로 바꿉니다. 복잡한 서식·표·차트는 수동 조정이 필요할 수 있고, 열려 있는 문서 외 다른 로컬 파일은 참조하지 못합니다.</li>
+            <li><strong>ChatGPT for PowerPoint:</strong> 슬라이드 구조를 편집 가능한 상태로 유지하며 초안·수정을 합니다. 템플릿을 따라가지만 생성·편집 슬라이드가 원하는 스타일과 완전히 같지는 않을 수 있습니다.</li>
+            <li><strong>요금 비교표 기준:</strong> Excel·Word·PowerPoint·Google Sheets 확장은 Plus에서 “Yes”, Go·Free에서는 “Limited”입니다.</li>
+          </ul>
+
+          <h3>Claude for Microsoft 365·Google Workspace</h3>
+          <ul>
+            <li><strong>Claude for Excel·PowerPoint·Word·Outlook:</strong> Pro·Max·Team·Enterprise에 제공되며 2026년 5월 7일 정식 출시(GA)되었습니다. Excel에서는 <strong>셀 단위 인용</strong>으로 답하고, 가정을 바꿔도 <strong>수식 관계를 유지</strong>하며, 정렬·필터·피벗 편집·조건부 서식·데이터 유효성 검사까지 합니다. PowerPoint는 슬라이드 마스터·레이아웃·폰트를 읽어 템플릿을 따릅니다.</li>
+            <li><strong>앱 간 컨텍스트 공유:</strong> Excel·PowerPoint·Word·Outlook 애드인을 모두 설치하면 한 대화에서 엑셀을 읽고 파워포인트를 고치는 식으로 넘나듭니다. Pro·Max는 이 설정이 기본 켜짐입니다. 단 <strong>현재 열려 있는 파일만</strong> 읽고 쓸 수 있습니다.</li>
+            <li><strong>제약:</strong> Excel의 데이터 테이블, 매크로·VBA 작업은 지원하지 않습니다. 최종 납품물이나 감사용 계산은 사람 검토 없이 쓰지 말라고 공식 문서에도 적혀 있습니다.</li>
+            <li><strong>Claude for Google Workspace(beta):</strong> Pro 이상에서 Google Docs·Sheets·Slides 옆 사이드바로 열립니다. 기본은 “편집 전 확인(Ask before edits)” 모드이고, 수정은 내 이름으로 버전 기록에 남습니다. 단 Word·Excel·PowerPoint 파일은 구글 형식으로 변환해야 하고, Firefox는 지원하지 않으며, 한 번의 긴 작업은 최대 6분에서 구글 쪽이 끊습니다.</li>
+          </ul>
+
+          <div class="callout">
+            <p>
+              <strong>구글 시트를 쓴다면 ChatGPT, 마이크로소프트 오피스에서 수식을 다룬다면 Claude Pro</strong>가
+              구조적으로 편합니다. ChatGPT는 Google Sheets 확장과 Google Docs/Sheets/Slides 생성·편집을,
+              Claude는 M365 애드인 4종과 앱 간 컨텍스트 공유를 Pro 이상에서 제공합니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="docs">
+          <h2>4. 보고서·문서 작성: 컨텍스트·PDF·Artifacts와 Canvas</h2>
+
+          <h3>한 번에 읽는 양 — 숫자를 그대로 비교하면</h3>
+          <ul>
+            <li><strong>ChatGPT Plus:</strong> Instant 모드 컨텍스트 54K 토큰(입력 약 40쪽), Reasoning 모드 256K 토큰(입력 약 320쪽). OpenAI는 시스템 지시·메모리·내부 처리도 같은 창을 쓰기 때문에 사용자 입력에 열리는 양은 이보다 작다고 명시합니다.</li>
+            <li><strong>Claude Pro:</strong> 모델별 최대 1M 토큰(Fable 5.2, Opus 5.6·5.5·5, Sonnet 5.6·5.5·5, Haiku 5.5), 그 밖의 모델은 200K(약 500쪽 이상). 대화가 창에 가까워지면 코드 실행이 켜진 유료 플랜에서 <strong>자동 컨텍스트 관리</strong>가 앞선 메시지를 요약해 대화를 이어 갑니다(요약이 일어난 긴 대화는 사용 한도를 더 씁니다).</li>
+            <li><strong>PDF 안의 그림·차트:</strong> ChatGPT는 PDF의 글자와 이미지(차트·도표)를 함께 분석합니다. Claude는 100쪽 이하 PDF만 글자와 시각 요소를 함께 보고, 101~1,000쪽은 글자만 처리합니다. 1,000쪽을 넘는 PDF는 업로드 자체가 거부됩니다.</li>
+          </ul>
+
+          <h3>초안 작성과 편집 — ChatGPT 작성 블록·템플릿 vs Claude Artifacts·파일 생성</h3>
+          <p>
+            ChatGPT Plus는 2026년 12월 현재 <strong>Chat과 Work가 한 대화에서 함께</strong> 동작합니다.
+            노트를 주면 워드·엑셀·파워포인트 파일을 만들고, 참조 파일이나 <strong>템플릿</strong>을 지정해
+            “이 서식은 유지하고 내용만 바꿔”처럼 요청할 수 있습니다. 문서를 고칠 때는
+            <strong>작성 블록(writing block)</strong>에서 문장을 선택해 “변경 요청”, “편집기에서 열기”를 쓰고,
+            코드 블록은 HTML·React·SVG·Mermaid·Vega 차트 미리보기와 Python 실행을 지원합니다.
+            한편 <strong>Canvas</strong>는 요금 비교표에 모든 플랜 “Yes”로 남아 있지만, OpenAI는 2026년 5월 28일
+            릴리스 노트에서 새 Instant·Thinking 모델에서 Canvas를 빼고 작성·코드 블록으로 대체한다고 안내했으니,
+            “Canvas가 기본”이라는 예전 설명은 이제 맞지 않습니다.
+          </p>
+          <p>
+            Claude Pro는 <strong>Artifacts</strong>가 중심입니다. 대화 옆 창에 문서·슬라이드·디자인·스프레드시트·대시보드가 열리고,
+            Docs·Slides·Design·Sheets·Whiteboards 템플릿은 모든 플랜에, <strong>Data 템플릿과 앱 연결·데이터 저장은 Pro부터</strong> 열립니다.
+            대화 중 파일로 받는 쪽은 <strong>Create and edit files</strong>로, xlsx·pptx·docx·pdf를 만들어 내려받습니다.
+            Artifacts를 대화 안에서 만들거나 고치려면 설정의 코드 실행·파일 생성이 켜져 있어야 합니다.
+          </p>
+
+          <h3>자료 조사 — Deep Research vs Research</h3>
+          <p>
+            ChatGPT Plus는 <strong>Deep Research</strong>(Plus 포함, Pro에서 최대)를, Claude Pro는
+            <strong>Research</strong>(Pro부터)를 씁니다. Claude Research는 웹과 연결된 도구(Google Workspace 등)를 함께 검색하고
+            Opus 5.5(필요 시 4.8)로 동작하며, 모바일에서 시작하면 웹 검색만 합니다. 두 기능 모두 일반 대화보다 사용 한도를 빨리 씁니다.
+          </p>
+
+          <div class="callout">
+            <p>
+              <strong>문서 작성에서 가장 큰 차이는 “결과를 어떤 파일로 받는가”입니다.</strong>
+              ChatGPT Plus는 템플릿을 만들어 반복 보고서 서식을 유지하는 데 강하고,
+              Claude Pro는 Artifacts로 문서·슬라이드·데이터를 옆 창에서 계속 고치고 마지막에 xlsx·pptx·docx·pdf 파일로 받는 흐름이 자연스럽습니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="hwp">
+          <h2>5. 한국어 문서·한글(HWP) 작업 워크플로</h2>
+          <p>
+            공공기관·학교·국내 기업 공문은 여전히 한글(HWP·HWPX)로 오갑니다. 이 부분은 두 서비스의 공식 안내가 다릅니다.
+          </p>
+          <div class="table-wrap">
+            <table class="cmp">
+              <caption>확인일 2026-12-30 / OpenAI 도움말 지원 형식 표·Anthropic 「Upload files to Claude」·연합뉴스 2026-04-17 보도 기준</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">ChatGPT Plus</th>
+                  <th scope="col">Claude Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">문서 지원 형식(공식)</th>
+                  <td>PDF, DOCX, TXT, MD, HTML, XML, JSON, YAML, PY, RTF, ODT, EML. 표에 HWP·HWPX는 별도 미기재</td>
+                  <td>PDF, DOCX, CSV, TXT, HTML, ODT, RTF, EPUB, JSON, XLSX. HWP·HWPX 없음</td>
+                </tr>
+                <tr>
+                  <th scope="row">HWP·HWPX</th>
+                  <td>2026-04-17 HWP·HWPX 지원 발표(변환 없이 업로드·요약·질의응답)</td>
+                  <td>공식 목록에 없음 → 한글에서 PDF·DOCX로 저장 후 업로드</td>
+                </tr>
+                <tr>
+                  <th scope="row">결과물 형식</th>
+                  <td>워드·엑셀·파워포인트·PDF 파일 또는 글 답변</td>
+                  <td>xlsx·pptx·docx·pdf 파일 또는 Artifacts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>ChatGPT:</strong> 연합뉴스 보도(2026-04-17)에 따르면 OpenAI는 HWP·HWPX를 변환 없이 업로드해 요약·질의응답할 수 있게 했다고 밝혔습니다. 다만 2026-12-30 확인한 OpenAI 도움말의 지원 형식 표에는 HWP·HWPX가 이름으로 적혀 있지 않고, 고친 내용을 한글 파일 그대로 돌려주는 공식 기능도 없습니다. 민감하지 않은 샘플로 먼저 시험해 보는 편이 안전합니다.</li>
+            <li><strong>Claude:</strong> 공식 지원 목록에 HWP·HWPX가 없습니다. 한글에서 <strong>PDF(서식·도장·표 모양 유지)</strong> 또는 <strong>DOCX(고친 결과를 다시 편집하기 유리)</strong>로 저장해 올리고, 결과도 DOCX·PDF로 받아 한글에서 다시 서식을 잡는 순서가 표준입니다. 2026-12-24 한 3자 테스트에서는 단순한 표의 HWP·HWPX 파일이 그대로 업로드돼 읽히기도 했지만, 공식 지원이 아니라 복잡한 표는 칸이 섞여도 오류 없이 답할 수 있다고 보고했습니다.</li>
+            <li><strong>둘 다 해당:</strong> 표의 칸 수, 행 수, 합계를 먼저 물어 원본과 대조하는 확인 절차가 필요합니다. 마크다운(.md)은 ChatGPT의 공식 지원 형식 표에 있고, Claude 공식 업로드 목록에는 없습니다.</li>
+          </ul>
+        </section>
+
+        <section id="choice">
+          <h2>6. 상황별 선택 기준</h2>
+          <ul>
+            <li><strong>매일 엑셀 파일을 열어 수식·셀 단위로 고친다</strong> → <strong>Claude Pro</strong>. Claude for Excel이 셀 단위 인용과 수식 관계 유지를 내세우고, Excel·Word·PowerPoint·Outlook을 Pro에서 바로 쓸 수 있습니다. VBA·매크로는 지원하지 않습니다.</li>
+            <li><strong>구글 시트·구글 문서로 모든 업무를 끝낸다</strong> → <strong>ChatGPT Plus</strong>. Google Sheets 확장과 Google Docs/Sheets/Slides 생성·편집이 열려 있고, Claude for Google Workspace는 아직 beta(Pro부터)입니다.</li>
+            <li><strong>CSV 몇 개를 올려 요약·표·차트만 빠르게 뽑는다</strong> → <strong>ChatGPT Plus</strong>. 데이터 분석·인터랙티브 표·차트가 Plus에서 열리고, CSV·스프레드시트는 약 50MB/파일이라 그 안에서 가볍게 쓰기 좋습니다.</li>
+            <li><strong>100쪽이 넘는 계약서·보고서·자료집을 통째로 읽힌다</strong> → <strong>Claude Pro</strong>. 모델별 최대 1M 토큰에 PDF 1,000쪽까지 받습니다. 단 100쪽을 넘으면 그림·차트는 보지 않습니다.</li>
+            <li><strong>분석 결과를 엑셀·PPT·워드 파일로 받아 계속 고친다</strong> → <strong>Claude Pro</strong>. 코드 실행으로 xlsx·pptx·docx·pdf를 만들어 내려받고, Artifacts로 문서·슬라이드를 옆 창에서 다듬습니다.</li>
+            <li><strong>반복 보고서를 템플릿으로 고정해 찍어 낸다</strong> → <strong>ChatGPT Plus</strong>. 참조 파일과 템플릿을 만들어 @Documents·@Spreadsheets·@Presentations로 불러 쓰는 흐름이 있습니다.</li>
+            <li><strong>공공기관 한글(HWP·HWPX) 공문·서식이 많다</strong> → 먼저 <strong>ChatGPT</strong>로 HWP·HWPX를 읽어 보거나, PDF·DOCX로 변환해 어느 쪽에든 올린 뒤 최종 서식은 한글에서 정리합니다.</li>
+            <li><strong>긴 작업이 몰려 한도에 자주 걸린다</strong> → <strong>Claude Pro</strong>는 한도 소진 후 사용 크레딧(종량제)으로 이어 쓸 수 있고, 연간 결제(연 US$200) 할인도 있습니다. ChatGPT Plus는 월 결제만 있습니다.</li>
+          </ul>
+        </section>
+
+        <section id="checklist">
+          <h2>7. 작업 전 점검 체크리스트</h2>
+          <ul class="checklist">
+            <li><span class="box" aria-hidden="true"></span><span>급여·계약·인사 자료처럼 민감한 파일을 올리기 전, 회사 정책과 계정의 데이터 사용 설정을 확인했는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>스프레드시트는 첫 행에 열 이름, 한 행에 한 레코드, 시트 하나에 표 하나로 정리했는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>수식이 복잡하거나 행이 많으면 파일을 쪼개고, 특정 시트·열·구간을 지정해 물었는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>합계·건수·최솟값·최댓값을 원본 파일과 대조했는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>스캔본 PDF·이미지 표는 정확도가 낮으니 원본 스프레드시트나 텍스트 파일로 다시 올렸는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>HWP·HWPX는 샘플로 먼저 시험하고, 표 칸 수·합계를 원본과 맞춰 봤는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>Excel·Word·PowerPoint 애드인으로 고치기 전에 파일 복사본을 만들어 두었는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>큰 작업 전 설정의 사용량 화면에서 5시간·주간 한도 잔량을 확인했는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>결제 전 웹 결제와 앱스토어 결제 금액, Claude Pro 연간 할인 여부를 비교했는가?</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>결과 파일을 공유하기 전에 공식 문서·출처 인용과 숫자를 사람이 최종 검토했는가?</span></li>
+          </ul>
+        </section>
+
+        <section id="sources">
+          <h2>8. 출처와 확인일</h2>
+          <p>
+            아래 페이지를 2026년 12월 30일에 직접 열어 확인했습니다. 요금·한도·지원 형식은 수시로 바뀌므로
+            결제·업무 투입 전에 원문을 다시 확인하세요.
+          </p>
+          <ul>
+            <li><strong>OpenAI:</strong> <a href="https://chatgpt.com/pricing/">Plans and Pricing (chatgpt.com/pricing)</a>, <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">What is ChatGPT Plus?</a>, <a href="https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt">Uploading files, audio, and videos to ChatGPT</a>, <a href="https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt">Data analysis with ChatGPT</a>(2026-12-02 갱신), <a href="https://help.openai.com/en/articles/20001246-working-with-writing-blocks-and-code-blocks-in-chatgpt">Working with writing blocks and code blocks in ChatGPT</a>(2026-12-29 갱신), <a href="https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt">Creating and editing documents, spreadsheets, and presentations with ChatGPT</a>(2026-12-29 갱신), <a href="https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets">ChatGPT for Excel and Google Sheets</a>, <a href="https://help.openai.com/en/articles/20001526-chatgpt-for-word">ChatGPT for Word</a>(2026-12-29 갱신), <a href="https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint">ChatGPT for PowerPoint</a>(2026-12-29 갱신), <a href="https://help.openai.com/en/articles/9624314-model-release-notes">Model Release Notes</a>(2026-05-28 Canvas 항목)</li>
+            <li><strong>Anthropic:</strong> <a href="https://claude.com/pricing">Plans &amp; pricing (claude.com/pricing)</a>, <a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan">What is the Pro plan?</a>(2026-12-18 갱신), <a href="https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans">How large is the context window on paid Claude plans?</a>(2026-12-21 갱신), <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Upload files to Claude</a>(2026-12-22 갱신), <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Create and edit files with Claude</a>(2026-12-11 갱신), <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">What are artifacts and how do I use them?</a>(2026-12-22 갱신), <a href="https://support.claude.com/en/articles/11088861-use-research-on-claude">Use research on Claude</a>(2026-12-03 갱신), <a href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a>(2026-12-22 갱신), <a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">RAG for projects</a>(2026-10-30), <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">How do usage and length limits work?</a>, <a href="https://claude.com/docs/office-agents/excel">Use Claude for Excel</a>, <a href="https://claude.com/docs/office-agents/powerpoint">Use Claude for PowerPoint</a>, <a href="https://claude.com/docs/office-agents/work-across-apps">Work across M365 apps</a>, <a href="https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides">Use Claude in Google Docs, Sheets, and Slides</a>(2026-12-11 갱신)</li>
+            <li><strong>보조 자료:</strong> 연합뉴스 2026-04-17 「챗GPT, 한글 HWP·HWPX 지원…공공업무 활용 확대」, Pandis Blog 2026-12-24 「클로드 hwpx 읽는법」(3자 시험 결과·공식 지원 아님), SubPriceRadar·plan-price.com 2026-12-29(앱스토어 가격 추적)</li>
+          </ul>
+          <p class="foot-note">
+            <strong>확인하지 못한 것:</strong> ① ChatGPT의 HWP·HWPX 업로드 실제 동작(발표와 도움말 형식 표가 일치하지 않음),
+            ② Claude 프로젝트의 “새 프로젝트(beta)” 파일 한도(클래식 프로젝트 기준으로만 확인),
+            ③ 두 서비스의 메시지 단위 사용 한도 숫자(공개 안 함),
+            ④ 한국 웹 결제 화면의 최종 원화 청구액(환율·세금에 따라 달라짐).
+            이 글은 2026년 12월 30일 기준으로 작성했으며, 요금·기능·한도는 각 사 정책에 따라 바뀔 수 있습니다.
+          </p>
+        </section>
+
+      </div>
+
+      <footer class="post-footer">
+        <a class="back-link" href="/">← 목록으로 돌아가기</a>
+      </footer>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 {{ site.title }}</p>
+      <p class="footer-meta">Built with GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
